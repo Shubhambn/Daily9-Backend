@@ -2,8 +2,6 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
-import dotenv from 'dotenv';
-import express from 'express';
 import connectDB from './config/db.js';
 import { productionConfig } from './config/production.js';
 import http from 'http';
@@ -15,8 +13,11 @@ import authRoutes from './routes/auth.routes.js';
 import categoryRoutes from './routes/category.routes.js';
 import customerRoutes from './routes/customer.routes.js';
 import locationRoutes from './routes/location.routes.js';
+import productRoutes from './routes/product.routes.js';
+import orderRoutes from './routes/order.routes.js';
+import retailerOrderRoutes from './routes/retailer.order.routes.js';
+import paymentRoutes from './routes/payment.routes.js';
 import { initializeSuperAdmin } from './config/initializeSuperAdmin.js';
-// Import inventory routes (NEW)
 import inventoryRoutes from './routes/inventory.routes.js';
 import superadminRoutes from './routes/superadmin.routes.js';
 

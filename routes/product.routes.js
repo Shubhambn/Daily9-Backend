@@ -26,8 +26,10 @@ import {
   updateProductBarcode,
   removeProductBarcode
 } from '../controllers/product.controller.js';
-import { generateProductQR,scanProductQR  } from '../controllers/product.controller.js';
 import { testCloudinaryConnection } from '../utils/cloudinaryUpload.js'; // adjust path if needed
+import auth from '../middlewares/auth.js';
+import adminAuth from '../middlewares/adminAuth.js';
+import upload from '../middlewares/upload.js';
 
 const router = express.Router();
 
@@ -37,6 +39,9 @@ const router = express.Router();
 router.get('/', getAllProducts);
 router.get('/featured', getFeaturedProducts);
 router.get('/search', searchProducts);
+
+// 🎯 PROTECTED ADMIN BARCODE STATUS (Must come before /barcode/:barcodeId)
+router.get('/barcode/status', auth, adminAuth, getProductsBarcodeStatus);
 
 // 🎯 Unified barcode lookup for offline orders
 router.get('/barcode/:barcodeId', getProductByAnyBarcode);
@@ -49,7 +54,6 @@ router.post('/scan-public', scanBarcode);
 // =============================================
 // PROTECTED ADMIN ROUTES
 // =============================================
-router.get('/barcode/status', auth, adminAuth, getProductsBarcodeStatus);
 // 🎯 ENHANCED: Barcode scanning for product creation
 router.post('/scan-barcode', auth, adminAuth, scanBarcodeForProductData);
 router.post('/scan-create', auth, adminAuth, createProductFromBarcode);

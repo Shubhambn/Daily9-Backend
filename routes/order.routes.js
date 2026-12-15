@@ -23,22 +23,15 @@ const router = express.Router();
 // All routes are protected
 router.use(auth);
 
-// ==================== CUSTOMER ROUTES ====================
-router.post('/', createOrder);
-router.get('/', getCustomerOrders);
-router.get('/:id', getOrderById);
-router.get('/:id/invoice', generateInvoice);
-router.put('/:id/cancel', cancelOrder);
-
-// ==================== RETAILER ROUTES ====================
+// ==================== RETAILER & OFFLINE ROUTES ====================
 // Offline orders
 router.post('/offline', createOfflineOrder);
 
 // Retailer order management
-router.get('/retailer/my-orders', getRetailerOrders); // 👈 MISSING ROUTE
+router.get('/retailer/my-orders', getRetailerOrders);
 router.get('/retailer/active-orders', getRetailerActiveOrders);
 router.get('/retailer/order-history', getRetailerOrderHistory);
-router.get('/retailer/stats', getRetailerOrderStats); // 👈 MISSING ROUTE
+router.get('/retailer/stats', getRetailerOrderStats);
 
 // Retailer-specific status updates
 router.put('/retailer/:id/status', (req, res, next) => {
@@ -49,7 +42,14 @@ router.put('/retailer/:id/status', (req, res, next) => {
     });
   }
   next();
-}, updateOrderStatusByRetailer); // 👈 MISSING ROUTE
+}, updateOrderStatusByRetailer);
+
+// ==================== CUSTOMER & PARAMETERIZED ROUTES ====================
+router.post('/', createOrder);
+router.get('/', getCustomerOrders);
+router.get('/:id', getOrderById);
+router.get('/:id/invoice', generateInvoice);
+router.put('/:id/cancel', cancelOrder);
 
 // Quick delivery endpoint
 router.put('/:id/deliver', (req, res, next) => {

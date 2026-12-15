@@ -5,7 +5,6 @@ import InventoryService from '../services/inventory.service.js';
 import Admin from '../models/admin.model.js';
 import Product from '../models/product.model.js';
 import RetailerInventory from '../models/retailerInventory.model.js';
-// import { getRetailerFromUser } from '../services/retailer.service.js'
 // Validation rules
 export const validateStockUpdate = [
   body('productId').isMongoId().withMessage('Valid product ID is required'),

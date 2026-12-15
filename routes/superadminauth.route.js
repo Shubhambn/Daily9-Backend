@@ -1,6 +1,6 @@
 // /home/shubh/Dairy9-New/new-bac/Dairy9-Backend/routes/superadminauth.route.js
 import express from 'express';
-import { verifySuperAdminPassword } from '../controllers/superadmin.controller';
+import { verifySuperAdminPassword } from '../controllers/auth.controller.js';
 
 const router = express.Router();
 
